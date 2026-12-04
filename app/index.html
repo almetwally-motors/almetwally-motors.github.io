@@ -213,7 +213,7 @@ font:inherit;font-weight:800;font-size:14px;margin-top:6px;display:none}
           <div class="rtx"><b>المواعيد</b><span>كلمنا واتساب نتأكد من ميعاد النهارده</span></div>
         </div>
         <button class="install" id="installBtn">ثبّت التطبيق على شاشتك</button>
-        <div class="ver">الإصدار 3</div>
+        <div class="ver">الإصدار 4</div>
       </div>
     </section>
   </main>
@@ -363,7 +363,21 @@ document.getElementById('installBtn').addEventListener('click',function(){
   deferred.userChoice.then(function(){deferred=null;document.getElementById('installBtn').classList.remove('on')});
 });
 if('serviceWorker' in navigator){
-  window.addEventListener('load',function(){navigator.serviceWorker.register('/app/sw.js').catch(function(){})});
+  window.addEventListener('load',function(){
+    var reloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(reloaded)return; reloaded=true; location.reload();
+    });
+    navigator.serviceWorker.register('/app/sw.js',{updateViaCache:'none'}).then(function(reg){
+      try{reg.update()}catch(e){}
+      function adopt(w){ if(w&&w.state==='installed'&&navigator.serviceWorker.controller){ try{w.postMessage({type:'SKIP_WAITING'})}catch(e){} } }
+      adopt(reg.waiting);
+      reg.addEventListener('updatefound',function(){
+        var nw=reg.installing; if(!nw)return;
+        nw.addEventListener('statechange',function(){ adopt(nw) });
+      });
+    }).catch(function(){});
+  });
 }
 function boot(){
 [].forEach.call(document.querySelectorAll('.logo,.brandlogo'),function(el){el.src=DATA.logo});
