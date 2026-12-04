@@ -96,8 +96,7 @@ ul.specs{list-style:none;display:flex;flex-direction:column;gap:7px}
 ul.specs li{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;
 display:flex;gap:8px;align-items:flex-start}
 ul.specs li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);margin-top:9px;flex:0 0 auto}
-.calcrow{display:flex;align-items:center;justify-content:space-between;margin-top:12px;background:var(--surf2);
-border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:14px;font-weight:800;color:#eaeaf0;text-decoration:none}
+
 .calcrow:active{transform:scale(.985)}
 .calcrow span{color:var(--red);font-size:18px;line-height:1}
 .note{color:var(--mut);font-size:13px;margin-top:14px}
@@ -108,7 +107,7 @@ text-decoration:none;font-weight:800;font-size:14px;transition:transform .12s}
 .btn:active{transform:scale(.97)}
 .btn.primary{background:var(--red);color:#fff}
 .btn.wa{background:var(--wa);color:#06240f}
-.calcwrap{padding:4px 0 10px}
+
 .card2{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:14px}
 .fld{margin-bottom:12px}
 .fld:last-child{margin-bottom:0}
@@ -149,6 +148,13 @@ font:inherit;font-weight:800;font-size:14px;margin-top:6px;display:none}
 .install.on{display:block}
 .ver{color:#55555f;font-size:11px;margin-top:16px}
 .need{font-size:16px;font-weight:600;color:#a9a9b6;letter-spacing:0}
+.sellwrap{padding:14px 14px 30px}
+.sellh{font-size:19px;margin:4px 2px 4px;font-weight:800}
+.sells{font-size:13px;color:#9a9aa6;margin:0 2px 12px}
+.sellwrap textarea{width:100%;background:#15151b;border:1px solid #2c2c34;border-radius:14px;color:#fff;font:inherit;padding:12px 14px;resize:none;box-sizing:border-box}
+.miss{font-size:13px;color:#b9b9c4;margin:10px 4px 8px;min-height:18px}
+.sellbtn{margin-top:2px}
+.btn.off{opacity:.45}
 </style>
 </head>
 <body>
@@ -164,24 +170,21 @@ font:inherit;font-weight:800;font-size:14px;margin-top:6px;display:none}
       <div class="list" id="list"></div>
     </section>
 
-    <section class="screen" id="s-calc">
-      <div class="calcwrap">
+    <section class="screen" id="s-sell">
+      <div class="sellwrap">
+        <h2 class="sellh">بعت عربيتك للمعرض</h2>
+        <p class="sells">املا البيانات، واضغط ابعت على واتساب، وهنرد عليك.</p>
         <div class="card2">
-          <div class="fld"><label>سعر العربية (جنيه)</label><input id="cPrice" type="number" inputmode="numeric" placeholder="450000"></div>
-          <div class="fld"><label>المقدم (جنيه)</label><input id="cDown" type="number" inputmode="numeric" placeholder="0"></div>
-          <div class="fld"><label>عدد السنوات</label><div class="seg" id="cYears"></div></div>
-          <div class="fld"><label>نسبة الفائدة السنوية %</label><input id="cRate" type="number" inputmode="decimal" value="15"></div>
+          <div class="fld"><label>الماركة *</label><input id="sMake" type="text" placeholder="مثال: تويوتا" autocomplete="off"></div>
+          <div class="fld"><label>الموديل *</label><input id="sModel" type="text" placeholder="مثال: كورولا" autocomplete="off"></div>
+          <div class="fld"><label>السنة *</label><input id="sYear" type="number" inputmode="numeric" placeholder="2015"></div>
+          <div class="fld"><label>الكيلومترات</label><input id="sKm" type="number" inputmode="numeric" placeholder="120000"></div>
+          <div class="fld"><label>الفتيس</label><div class="seg" id="sGear" data-v=""></div></div>
+          <div class="fld"><label>الرقم بتاعك *</label><input id="sPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="off"></div>
+          <div class="fld"><label>ملاحظات (اختياري)</label><textarea id="sNotes" rows="2" placeholder="أي حاجة تحب تضيفها"></textarea></div>
         </div>
-        <div class="result">
-          <div class="rlab">القسط الشهري التقديري</div>
-          <div class="rnum" id="rMonth">—</div>
-          <div class="rrows">
-            <div class="rrow"><span>المبلغ الممول</span><b id="rFin">—</b></div>
-            <div class="rrow"><span>إجمالي الفوائد</span><b id="rInt">—</b></div>
-            <div class="rrow"><span>إجمالي المسدد</span><b id="rTot">—</b></div>
-          </div>
-        </div>
-        <p class="disc">الحساب تقديري للاسترشاد بس. القسط النهائي بيتحدد مع المعرض حسب البنك أو الشركة والمقدم ومدة التقسيط.</p>
+        <p class="miss" id="sMiss"></p>
+        <a class="btn primary sellbtn" id="sSend">ابعت على واتساب</a>
       </div>
     </section>
 
@@ -210,7 +213,7 @@ font:inherit;font-weight:800;font-size:14px;margin-top:6px;display:none}
           <div class="rtx"><b>المواعيد</b><span>كلمنا واتساب نتأكد من ميعاد النهارده</span></div>
         </div>
         <button class="install" id="installBtn">ثبّت التطبيق على شاشتك</button>
-        <div class="ver">الإصدار 2</div>
+        <div class="ver">الإصدار 3</div>
       </div>
     </section>
   </main>
@@ -220,9 +223,9 @@ font:inherit;font-weight:800;font-size:14px;margin-top:6px;display:none}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13l1.8-4.6A3 3 0 017.6 6.5h8.8a3 3 0 012.8 1.9L21 13v5h-3v-2H6v2H3v-5z"/><circle cx="7.2" cy="13.6" r="1.2"/><circle cx="16.8" cy="13.6" r="1.2"/></svg>
       <span>العربيات</span>
     </button>
-    <button class="tab" data-tab="calc">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8 8h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></svg>
-      <span>التقسيط</span>
+    <button class="tab" data-tab="sell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0l-7-7a2 2 0 01-.6-1.4V4.5A1.5 1.5 0 014.5 3h7.7a2 2 0 011.4.6l7 7a2 2 0 010 2.8z"/><circle cx="8.2" cy="8.2" r="1.3"/></svg>
+      <span>بعت عربيتك</span>
     </button>
     <button class="tab" data-tab="show">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -241,7 +244,6 @@ font:inherit;font-weight:800;font-size:14px;margin-top:6px;display:none}
       <div class="dbody">
         <h1 id="dtitle"></h1>
         <div class="grid" id="dgrid"></div>
-        <a class="calcrow" id="dcalc">احسب قسط العربية دي <span>›</span></a>
         <h4>المواصفات</h4>
         <ul class="specs" id="dspecs"></ul>
         <p class="note" id="dnote"></p>
@@ -294,7 +296,7 @@ function renderList(){
       '</div></article>';
   }).join('');
 }
-var screens={cars:'s-cars',calc:'s-calc',show:'s-show'};var settingHash=false;
+var screens={cars:'s-cars',sell:'s-sell',show:'s-show'};var settingHash=false;
 function go(tab){
   document.querySelector('.topbar').style.visibility=(tab==='show')?'hidden':'visible';
   Object.keys(screens).forEach(function(k){
@@ -334,10 +336,6 @@ function closeCar(){
   if(location.hash.indexOf('#/car/')===0) history.back();
 }
 document.getElementById('back').addEventListener('click',closeCar);
-document.getElementById('dcalc').addEventListener('click',function(){
-  closeCar(); go('calc');
-  document.getElementById('cPrice').focus();
-});
 document.addEventListener('click',function(e){
   var t=e.target;
   var card=t.closest?t.closest('.card'):null;
@@ -354,34 +352,6 @@ document.getElementById('dgal').addEventListener('scroll',function(){
   var k=Math.round(Math.abs(g.scrollLeft)/w);
   [].forEach.call(document.querySelectorAll('#ddots i'),function(d,i){d.className=i===k?'on':''});
 });
-var years=3;
-function fmt(n){return Math.round(n).toLocaleString('en-US')}
-function calc(){
-  var rEl=document.getElementById('cRate');
-  if(rEl&&parseFloat(rEl.value)>30){rEl.value='30'}
-  var p=parseFloat(document.getElementById('cPrice').value)||0;
-  var d=parseFloat(document.getElementById('cDown').value)||0;
-  var r=(parseFloat(document.getElementById('cRate').value)||0)/100/12;
-  var n=years*12;
-  var fin=Math.max(p-d,0);
-  var m=r>0?fin*r/(1-Math.pow(1+r,-n)):(fin/n||0);
-  document.getElementById('rMonth').innerHTML=(p>0&&fin>0)?fmt(m)+' <small>ج.م / شهر</small>':'<span class="need">اكتب سعر العربية الأول</span>';
-  document.getElementById('rFin').textContent=(p>0&&fin>0)?fmt(fin)+' ج.م':'';
-  document.getElementById('rInt').textContent=(p>0&&fin>0)?fmt(m*n-fin)+' ج.م':'';
-  document.getElementById('rTot').textContent=(p>0&&fin>0)?fmt(m*n+d)+' ج.م':'';
-}
-(function(){
-  var seg=document.getElementById('cYears');
-  seg.innerHTML=[1,2,3,4,5].map(function(y){return '<button data-y="'+y+'"'+(y===3?' class="on"':'')+'>'+y+'</button>'}).join('');
-  seg.addEventListener('click',function(e){
-    var b=e.target.closest('button'); if(!b)return;
-    years=+b.dataset.y;
-    [].forEach.call(seg.children,function(x){x.classList.toggle('on',x===b)});
-    calc();
-  });
-  ['cPrice','cDown','cRate'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
-  calc();
-})();
 var deferred=null;
 window.addEventListener('beforeinstallprompt',function(e){
   e.preventDefault(); deferred=e;
@@ -399,23 +369,61 @@ function boot(){
 [].forEach.call(document.querySelectorAll('.logo,.brandlogo'),function(el){el.src=DATA.logo});
 renderChips(); renderList();
 var h=location.hash;
-var qm=h.match(/[?&]p=(\d+)/), qd=h.match(/[?&]d=(\d+)/), qy=h.match(/[?&]y=(\d)/), qr=h.match(/[?&]r=([\d.]+)/);
-if(qm)document.getElementById('cPrice').value=qm[1];
-if(qd)document.getElementById('cDown').value=qd[1];
-if(qy){years=+qy[1];[].forEach.call(document.querySelectorAll('#cYears button'),function(b){b.classList.toggle('on',+b.dataset.y===years)})}
-if(qr)document.getElementById('cRate').value=qr[1];
-calc();
-if(h.indexOf('#/calc')===0)go('calc'); else if(h==='#/show')go('show'); else go('cars');
+if(h.indexOf('#/sell')===0)go('sell'); else if(h==='#/show')go('show'); else go('cars');
 if(h.indexOf('#/car/')===0){setTimeout(function(){openCar(h.split('/')[2])},60)}
 }
 window.addEventListener('hashchange',function(){
   if(settingHash)return;
   var hh=location.hash;
   if(hh.indexOf('#/car/')===0){openCar(hh.split('/')[2]);return}
-  if(hh.indexOf('#/calc')===0){go('calc');return}
+  if(hh.indexOf('#/sell')===0){go('sell');return}
   if(hh==='#/show'){go('show');return}
   if(hh==='#/cars'||hh==='#/'||hh===''){go('cars');return}
 });
+var gearVal='';
+function sellMissing(){
+  var miss=[];
+  if(!document.getElementById('sMake').value.trim())miss.push('الماركة');
+  if(!document.getElementById('sModel').value.trim())miss.push('الموديل');
+  if(!document.getElementById('sYear').value.trim())miss.push('السنة');
+  if(!document.getElementById('sPhone').value.trim())miss.push('الرقم');
+  return miss;
+}
+function sellUpdate(){
+  var miss=sellMissing();
+  document.getElementById('sMiss').textContent=miss.length?('ناقص: '+miss.join('، ')):'';
+  document.getElementById('sSend').classList.toggle('off',miss.length>0);
+}
+function sellText(){
+  var g=document.getElementById('sGear'); var gear=g.getAttribute('data-v')||'';
+  var lines=['السلام عليكم، عايز أبيع عربيتي للمعرض:',
+    'الماركة: '+document.getElementById('sMake').value.trim(),
+    'الموديل: '+document.getElementById('sModel').value.trim(),
+    'السنة: '+document.getElementById('sYear').value.trim()];
+  var km=document.getElementById('sKm').value.trim(); if(km)lines.push('الكيلومترات: '+km);
+  if(gear)lines.push('الفتيس: '+gear);
+  lines.push('الرقم: '+document.getElementById('sPhone').value.trim());
+  var nt=document.getElementById('sNotes').value.trim(); if(nt)lines.push('ملاحظات: '+nt);
+  return lines.join('\n');
+}
+(function(){
+  var g=document.getElementById('sGear');
+  g.innerHTML=['أوتوماتيك','مانيوال'].map(function(v){return '<button type="button" data-v="'+v+'">'+v+'</button>'}).join('');
+  g.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    var same=g.getAttribute('data-v')===b.getAttribute('data-v');
+    g.setAttribute('data-v',same?'':b.getAttribute('data-v'));
+    [].forEach.call(g.children,function(x){x.classList.toggle('on',!same&&x===b)});
+  });
+  ['sMake','sModel','sYear','sPhone'].forEach(function(id){document.getElementById(id).addEventListener('input',sellUpdate)});
+  document.getElementById('sSend').addEventListener('click',function(e){
+    e.preventDefault();
+    var miss=sellMissing();
+    if(miss.length){document.getElementById('sMiss').textContent='ناقص: '+miss.join('، ');return}
+    window.location.href=waLink(sellText());
+  });
+  sellUpdate();
+})();
 fetch('/app/2-data.json').then(function(r){return r.json()}).then(function(d){DATA=d.cars;DATA.logo=d.logo;boot()}).catch(function(){
   document.getElementById('list').innerHTML='<div class="empty">مش قادرين نحمّل قايمة العربيات. اتأكد من الاتصال وجرّب تاني.</div>';
 });
