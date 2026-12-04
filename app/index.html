@@ -155,6 +155,11 @@ font:inherit;font-weight:800;font-size:14px;margin-top:6px;display:none}
 .miss{font-size:13px;color:#b9b9c4;margin:10px 4px 8px;min-height:18px}
 .sellbtn{margin-top:2px}
 .btn.off{opacity:.45}
+.phgrid{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.phadd{background:#15151b;border:1px dashed #3a3a45;color:#cfcfd8;border-radius:12px;width:74px;height:74px;font:inherit;font-size:12px;cursor:pointer}
+.phthumb{position:relative;width:74px;height:74px;border-radius:12px;overflow:hidden;border:1px solid #2c2c34}
+.phthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.phdel{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:14px;line-height:1;cursor:pointer}
 </style>
 </head>
 <body>
@@ -172,7 +177,7 @@ font:inherit;font-weight:800;font-size:14px;margin-top:6px;display:none}
 
     <section class="screen" id="s-sell">
       <div class="sellwrap">
-        <h2 class="sellh">بعت عربيتك للمعرض</h2>
+        <h2 class="sellh">بيع عربيتك للمعرض</h2>
         <p class="sells">املا البيانات، واضغط ابعت على واتساب، وهنرد عليك.</p>
         <div class="card2">
           <div class="fld"><label>الماركة *</label><input id="sMake" type="text" placeholder="مثال: تويوتا" autocomplete="off"></div>
@@ -181,6 +186,10 @@ font:inherit;font-weight:800;font-size:14px;margin-top:6px;display:none}
           <div class="fld"><label>الكيلومترات</label><input id="sKm" type="number" inputmode="numeric" placeholder="120000"></div>
           <div class="fld"><label>الفتيس</label><div class="seg" id="sGear" data-v=""></div></div>
           <div class="fld"><label>الرقم بتاعك *</label><input id="sPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="off"></div>
+          <div class="fld"><label>صور العربية (لحد 6 صور)</label>
+            <input id="sPhotos" type="file" accept="image/*" multiple style="display:none">
+            <div class="phgrid" id="sPhGrid"><button type="button" class="phadd" id="sPhAdd">+ ضيف صور</button></div>
+          </div>
           <div class="fld"><label>ملاحظات (اختياري)</label><textarea id="sNotes" rows="2" placeholder="أي حاجة تحب تضيفها"></textarea></div>
         </div>
         <p class="miss" id="sMiss"></p>
@@ -213,7 +222,7 @@ font:inherit;font-weight:800;font-size:14px;margin-top:6px;display:none}
           <div class="rtx"><b>المواعيد</b><span>كلمنا واتساب نتأكد من ميعاد النهارده</span></div>
         </div>
         <button class="install" id="installBtn">ثبّت التطبيق على شاشتك</button>
-        <div class="ver">الإصدار 4</div>
+        <div class="ver">الإصدار 5</div>
       </div>
     </section>
   </main>
@@ -225,7 +234,7 @@ font:inherit;font-weight:800;font-size:14px;margin-top:6px;display:none}
     </button>
     <button class="tab" data-tab="sell">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0l-7-7a2 2 0 01-.6-1.4V4.5A1.5 1.5 0 014.5 3h7.7a2 2 0 011.4.6l7 7a2 2 0 010 2.8z"/><circle cx="8.2" cy="8.2" r="1.3"/></svg>
-      <span>بعت عربيتك</span>
+      <span>بيع عربيتك</span>
     </button>
     <button class="tab" data-tab="show">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -408,7 +417,8 @@ function sellUpdate(){
   document.getElementById('sMiss').textContent=miss.length?('ناقص: '+miss.join('، ')):'';
   document.getElementById('sSend').classList.toggle('off',miss.length>0);
 }
-function sellText(){
+var sellFiles=[];
+function sellText(photoNote){
   var g=document.getElementById('sGear'); var gear=g.getAttribute('data-v')||'';
   var lines=['السلام عليكم، عايز أبيع عربيتي للمعرض:',
     'الماركة: '+document.getElementById('sMake').value.trim(),
@@ -418,6 +428,7 @@ function sellText(){
   if(gear)lines.push('الفتيس: '+gear);
   lines.push('الرقم: '+document.getElementById('sPhone').value.trim());
   var nt=document.getElementById('sNotes').value.trim(); if(nt)lines.push('ملاحظات: '+nt);
+  if(photoNote)lines.push('معايا صور للعربية، هبعتها في الشات بعد الرسالة دي.');
   return lines.join('\n');
 }
 (function(){
@@ -429,12 +440,45 @@ function sellText(){
     g.setAttribute('data-v',same?'':b.getAttribute('data-v'));
     [].forEach.call(g.children,function(x){x.classList.toggle('on',!same&&x===b)});
   });
+  var phInput=document.getElementById('sPhotos'), phGrid=document.getElementById('sPhGrid'), phAdd=document.getElementById('sPhAdd');
+  function renderPhotos(){
+    [].forEach.call(phGrid.querySelectorAll('.phthumb'),function(n){n.remove()});
+    sellFiles.forEach(function(f,i){
+      var d=document.createElement('div'); d.className='phthumb';
+      var img=document.createElement('img'); img.src=URL.createObjectURL(f); img.alt='';
+      var b=document.createElement('button'); b.type='button'; b.className='phdel'; b.innerHTML='×'; b.setAttribute('aria-label','امسح الصورة');
+      b.addEventListener('click',function(){ sellFiles.splice(i,1); renderPhotos(); });
+      d.appendChild(img); d.appendChild(b); phGrid.insertBefore(d,phAdd);
+    });
+    phAdd.style.display=sellFiles.length>=6?'none':'';
+  }
+  phAdd.addEventListener('click',function(){ phInput.click() });
+  phInput.addEventListener('change',function(){
+    var list=[].slice.call(phInput.files||[]);
+    for(var i=0;i<list.length&&sellFiles.length<6;i++){
+      if(!/^image\//.test(list[i].type))continue;
+      sellFiles.push(list[i]);
+    }
+    phInput.value='';
+    renderPhotos();
+  });
   ['sMake','sModel','sYear','sPhone'].forEach(function(id){document.getElementById(id).addEventListener('input',sellUpdate)});
   document.getElementById('sSend').addEventListener('click',function(e){
     e.preventDefault();
     var miss=sellMissing();
     if(miss.length){document.getElementById('sMiss').textContent='ناقص: '+miss.join('، ');return}
-    window.location.href=waLink(sellText());
+    var files=sellFiles.slice();
+    var canShareFiles=false;
+    try{ canShareFiles=!!(files.length&&navigator.canShare&&navigator.canShare({files:files})) }catch(err){}
+    var txt=sellText(files.length&&!canShareFiles);
+    if(canShareFiles){
+      navigator.share({files:files,text:txt}).catch(function(err){
+        if(err&&err.name==='AbortError')return;
+        window.location.href=waLink(sellText(true));
+      });
+      return;
+    }
+    window.location.href=waLink(txt);
   });
   sellUpdate();
 })();
