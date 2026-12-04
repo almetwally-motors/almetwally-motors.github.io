@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.almetwally.motors",
+    "sha256_cert_fingerprints": ["6E:F3:7B:07:5C:56:6F:FE:28:31:A7:6A:AA:9E:86:F5:BB:AA:A9:17:DA:DC:60:BF:18:67:07:07:90:46:B5:57"]
+  }
+}]
