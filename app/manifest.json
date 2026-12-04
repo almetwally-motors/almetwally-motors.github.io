@@ -1,0 +1,17 @@
+{
+ "name": "المتولي موتورز",
+ "short_name": "المتولي موتورز",
+ "description": "عربيات المتولي موتورز - الصوفية، مركز أولاد صقر، الشرقية",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/app/",
+ "scope": "/app/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0b0b0e",
+ "theme_color": "#0b0b0e",
+ "icons": [
+  {"src": "/app/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+  {"src": "/app/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+ ]
+}
