@@ -69,7 +69,8 @@ html:not(.is-en) .pill__ar,html.is-en .pill__en{opacity:1;color:#fff}
 .stage__drag{display:flex;align-items:center;gap:7px;color:var(--tx2);font-size:11.5px;letter-spacing:.04em}
 .stage__drag svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .stage__drag em{font-style:normal}
-.stage--no360 .stage__deg{color:var(--tx2)}
+/* مفيش فريمات ٣٦٠: شارة 360° وسطر «اسحب للدوران» بيتشالوا خالص — الصفحة ما توعدش بحاجة مش بتعملها */
+.stage--no360 .stage__badge{display:none}
 .hero__h1{margin-block-start:14px;font-size:clamp(28px,7.6vw,56px);line-height:1.16;font-weight:800;letter-spacing:-.01em;
   background:linear-gradient(180deg,#fff 12%,#c9d0d8 55%,#8d949d 100%);-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;text-shadow:0 0 40px rgba(255,255,255,.08)}
