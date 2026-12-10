@@ -328,6 +328,15 @@ html:not(.is-en) .locbar__ar{transform:scaleX(-1)}
   .icons .hicon{width:52px;height:52px}
 }
 
+
+/* ---------- five balanced cards ---------- */
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.cards .card{flex:0 1 calc((100% - 16px)/3);min-width:0}
+@media (min-width:560px){
+  .cards{gap:12px}
+  .cards .card{flex:0 1 calc((100% - 24px)/3)}
+}
+
 </style>
 </head>
 <body>
@@ -430,7 +439,7 @@ window.MM_CONFIG = {
     facebook:  "https://www.facebook.com/ELMetwaly00",
     instagram: "",
     tiktok:    "",
-    youtube:   "",
+    youtube: "",
     website:   "https://almetwally-motors.github.io/app/"
   },
 
@@ -478,7 +487,7 @@ window.MM_CONFIG = {
       'c.ig.t': 'انستجرام', 'c.ig.s': 'تابعنا',
       'c.tt.t': 'تيك توك', 'c.tt.s': 'شوف فيديوهاتنا',
       'c.yt.t': 'يوتيوب', 'c.yt.s': 'شوف فيديوهاتنا',
-      'c.web.t': 'موقع المعرض', 'c.web.s': 'شوف الموقع الكامل',
+      'c.web.t': 'الموقع', 'c.web.s': 'شوف الموقع الكامل',
       'loc.title': 'مكان المعرض', 'loc.sub': 'خُد الاتجاهات',
       'about.title': 'عن المتولي موتورز', 'about.more': 'اعرف أكثر',
       'feat.1': 'عربيات مختارة بعناية', 'feat.2': 'تعاملات شفافة', 'feat.3': 'خدمة عملاء استثنائية',
@@ -536,9 +545,8 @@ window.MM_CONFIG = {
     items.push(tile('call', t('c.call.t'), t('c.call.s'), telLink(C.phones[0])));
     items.push(tile('wa', t('c.wa.t'), t('c.wa.s'), waLink(lang === 'ar' ? 'السلام عليكم، وصلت لموقع المتولي موتورز وعايز أعرف أكتر.' : 'Hello Metwaly Motors, I found your site and would like to know more.'), { glow: true, ext: true }));
     items.push(tile('fb', t('c.fb.t'), t('c.fb.s'), C.socials.facebook, { ext: true }));
-    items.push(tile('ig', t('c.ig.t'), t('c.ig.s'), C.socials.instagram, { ext: true }));
     items.push(tile('tt', t('c.tt.t'), t('c.tt.s'), C.socials.tiktok, { ext: true }));
-    items.push(tile('yt', t('c.yt.t'), t('c.yt.s'), C.socials.youtube, { ext: true }));
+    items.push(tile('web', t('c.web.t'), t('c.web.s'), C.socials.website, { ext: true }));
     box.innerHTML = items.join('');
     box.setAttribute('data-count', String(items.length));
 
@@ -557,9 +565,8 @@ window.MM_CONFIG = {
       }
       fs.innerHTML =
         soc(C.socials.facebook, 'Facebook', IC.fb) +
-        soc(C.socials.instagram, 'Instagram', IC.ig) +
         soc(C.socials.tiktok, 'TikTok', IC.tt) +
-        soc(C.socials.youtube, 'YouTube', IC.yt);
+        soc(C.socials.website, 'Website', IC.web);
       fs.hidden = false;
     }
 
