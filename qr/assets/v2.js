@@ -11,9 +11,8 @@
       'c.call.t': 'اتصل بينا', 'c.call.s': 'كلّم فريق المعرض',
       'c.wa.t': 'واتساب', 'c.wa.s': 'ابعتلنا دلوقتي',
       'c.fb.t': 'فيسبوك', 'c.fb.s': 'تابع صفحتنا',
-      'c.ig.t': 'انستجرام', 'c.ig.s': 'تابعنا',
       'c.tt.t': 'تيك توك', 'c.tt.s': 'شوف فيديوهاتنا',
-      'c.yt.t': 'يوتيوب', 'c.yt.s': 'شوف قناتنا',
+      'c.web.t': 'موقع المعرض', 'c.web.s': 'شوف الموقع الكامل',
       'loc.title': 'مكان المعرض', 'loc.sub': 'خُد الاتجاهات',
       'about.title': 'عن المتولي موتورز', 'about.more': 'اعرف أكثر',
       'feat.1': 'عربيات مختارة بعناية', 'feat.2': 'تعاملات شفافة', 'feat.3': 'خدمة عملاء استثنائية',
@@ -26,9 +25,8 @@
       'c.call.t': 'Call Us', 'c.call.s': 'Speak with our team',
       'c.wa.t': 'WhatsApp', 'c.wa.s': 'Chat with us',
       'c.fb.t': 'Facebook', 'c.fb.s': 'Follow our page',
-      'c.ig.t': 'Instagram', 'c.ig.s': 'Follow us',
       'c.tt.t': 'TikTok', 'c.tt.s': 'Watch our videos',
-      'c.yt.t': 'YouTube', 'c.yt.s': 'Watch our channel',
+      'c.web.t': 'Showroom Website', 'c.web.s': 'Open the full site',
       'loc.title': 'Our Showroom Location', 'loc.sub': 'Get Directions',
       'about.title': 'About Metwaly Motors', 'about.more': 'Learn More',
       'feat.1': 'Carefully Selected Cars', 'feat.2': 'Transparent Deals', 'feat.3': 'Exceptional Customer Service',
@@ -45,6 +43,7 @@
   var IC = {
     call: '<svg viewBox="0 0 24 24"><path d="M6.6 3.5c.7 0 1.3.4 1.6 1l1 2c.3.6.2 1.4-.3 1.9l-.9.9a12 12 0 0 0 5.7 5.7l.9-.9c.5-.5 1.3-.6 1.9-.3l2 1c.6.3 1 .9 1 1.6v2.1c0 1-.8 1.9-1.9 1.8C10.4 19.8 4.2 13.6 3.6 6.4 3.5 5.4 4.3 4.6 5.3 4.6h1.3Z"/></svg>',
     wa: '<svg viewBox="0 0 24 24"><path d="M12 2.6a9.3 9.3 0 0 0-8 14.1L2.6 21.4l4.8-1.3A9.3 9.3 0 1 0 12 2.6Zm0 1.7a7.6 7.6 0 0 1 0 15.2 7.5 7.5 0 0 1-3.8-1l-.4-.2-2.7.7.7-2.6-.2-.4A7.6 7.6 0 0 1 12 4.3Zm-3 3.6c-.2 0-.5.1-.7.3-.3.3-.7.7-.7 1.5s.6 1.7 1 2.2c.5.6 1.9 2.4 4.5 3.2 2.1.7 2.5.5 3 .5.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.9-.4c-.4-.2-.9-.4-1.1-.5-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.6-.2-1.6-.6-2.4-1.4-.6-.6-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.5-.6c.1-.2.2-.3.3-.5v-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4Z"/></svg>',
+    web: '<svg viewBox="0 0 24 24"><path d="M12 2.4a9.6 9.6 0 1 0 0 19.2 9.6 9.6 0 0 0 0-19.2Zm6.9 8.4h-3a15 15 0 0 0-1.3-5.2 7.8 7.8 0 0 1 4.3 5.2Zm-6.9-6.6c.9 1.1 1.8 3.2 2 6.6h-4c.2-3.4 1.1-5.5 2-6.6Zm-2.6 1.4A15 15 0 0 0 8.1 10.8h-3a7.8 7.8 0 0 1 4.3-5.2Zm-4.3 6.6h3a15 15 0 0 0 1.3 5.2 7.8 7.8 0 0 1-4.3-5.2Zm6.9 6.6c-.9-1.1-1.8-3.2-2-6.6h4c-.2 3.4-1.1 5.5-2 6.6Zm2.6-1.4a15 15 0 0 0 1.3-5.2h3a7.8 7.8 0 0 1-4.3 5.2Z"/></svg>',
     fb: '<svg viewBox="0 0 24 24"><path d="M14 9V7.2c0-.7.2-1.2 1.3-1.2H17V3.2c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7V9H9v3h2.2v9H14v-9h2.4l.4-3H14Z"/></svg>',
     ig: '<svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1"/></svg>',
     tt: '<svg viewBox="0 0 24 24"><path d="M14.2 3h2.6a5.2 5.2 0 0 0 4.1 4v2.6a7.8 7.8 0 0 1-4.2-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v2.7a3.2 3.2 0 1 0 2.3 3.1V3Z"/></svg>',
@@ -66,18 +65,15 @@
     html += card('call', t('c.call.t'), t('c.call.s'), telLink(C.phones[0]));
     html += card('wa', t('c.wa.t'), t('c.wa.s'), waLink(lang === 'ar' ? 'السلام عليكم، وصلت لموقع المتولي موتورز وعايز أعرف أكتر.' : 'Hello Metwaly Motors, I found your site and would like to know more.'), { glow: true, ext: true });
     if (C.socials.facebook) html += card('fb', t('c.fb.t'), t('c.fb.s'), C.socials.facebook, { ext: true });
-    if (C.socials.instagram) html += card('ig', t('c.ig.t'), t('c.ig.s'), C.socials.instagram, { ext: true });
     if (C.socials.tiktok) html += card('tt', t('c.tt.t'), t('c.tt.s'), C.socials.tiktok, { ext: true });
-    if (C.socials.youtube) html += card('yt', t('c.yt.t'), t('c.yt.s'), C.socials.youtube, { ext: true });
+    if (C.socials.website) html += card('web', t('c.web.t'), t('c.web.s'), C.socials.website, { ext: true });
     box.innerHTML = html;
     var lb = $('#locBar'); if (lb) { lb.href = C.location.mapsLink; lb.target = '_blank'; lb.rel = 'noopener'; }
     var fs = $('#ftrSocial');
     if (fs) {
       var s = '';
       if (C.socials.facebook) s += '<a href="' + esc(C.socials.facebook) + '" target="_blank" rel="noopener" aria-label="Facebook">' + IC.fb + '</a>';
-      if (C.socials.instagram) s += '<a href="' + esc(C.socials.instagram) + '" target="_blank" rel="noopener" aria-label="Instagram">' + IC.ig + '</a>';
       if (C.socials.tiktok) s += '<a href="' + esc(C.socials.tiktok) + '" target="_blank" rel="noopener" aria-label="TikTok">' + IC.tt + '</a>';
-      if (C.socials.youtube) s += '<a href="' + esc(C.socials.youtube) + '" target="_blank" rel="noopener" aria-label="YouTube">' + IC.yt + '</a>';
       fs.innerHTML = s; fs.hidden = !s;
     }
     var fl = $('#ftrLinks');
