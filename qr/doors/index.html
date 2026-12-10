@@ -2,166 +2,82 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
-<meta name="theme-color" content="#0b0c0e">
-<title>المتولي موتورز — أهل المعرض</title>
+<link rel="preload" as="image" href="3-cabin.jpg">
+<meta name="theme-color" content="#151619">
+<title>المتولي موتورز</title>
 <style>
-  *{box-sizing:border-box}
-  :root{
-    --bg:#0b0c0e; --bg2:#12151a; --ink:#eef2f7; --mut:#9aa4b2;
-    --gold:#c9a44c; --gold2:#e8cf92; --red:#e60000;
-  }
-  html,body{margin:0;padding:0}
-  body{
-    background:radial-gradient(120% 80% at 50% 0%,#161a20 0%,#0d1014 45%,#08090b 100%);
-    color:var(--ink); font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
-    min-height:100vh; -webkit-font-smoothing:antialiased; overflow-x:hidden;
-  }
-  .hdr{display:flex;align-items:center;justify-content:center;position:relative;padding:16px 16px 4px}
-  .hdr__logo{width:168px;height:auto;display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
-  .lang{position:absolute;inset-inline-end:14px;top:16px;font:inherit;font-size:13px;font-weight:700;
-    color:#dfe6ee;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
-    border-radius:999px;padding:7px 13px;cursor:pointer;backdrop-filter:blur(8px)}
-  .lang:active{transform:scale(.96)}
+*{box-sizing:border-box}body{margin:0;background:#141518;color:#fff;font:16px system-ui,Segoe UI,Tahoma,sans-serif}
+main{height:100vh;height:100svh;min-height:465px;position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.ambient{display:none}
+.cabin{position:absolute;inset:0;background:#24201d url(3-cabin.jpg) center center/cover no-repeat;opacity:0;transition:opacity .72s ease;z-index:-1}
+.cabin:after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0be0 0%,#1010130e 23%,#10101316 55%,#10101352 75%,#111214df 100%)}
+main[data-open=true] .cabin{opacity:1}
+.frame{position:relative;width:100%;height:100%;overflow:visible;direction:ltr;isolation:isolate}
+.photo{transition:opacity .72s ease;position:absolute;inset:0;overflow:hidden;background:#161719}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0bb8 0%,transparent 25%,transparent 61%,#111214c9 100%);pointer-events:none}
+.photo img{position:absolute;width:calc(var(--photo-w) * 1px);height:calc(var(--photo-h) * 1px);left:calc(var(--photo-x) * 1px);top:calc(var(--photo-y) * 1px);max-width:none;object-fit:fill}
+main[data-open=true] .photo{opacity:0}
+.brand{z-index:2;position:absolute;top:max(28px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(43vw,208px);height:auto;filter:drop-shadow(0 2px 16px #0009)}
+.lang{z-index:3;position:absolute;top:max(31px,env(safe-area-inset-top));inset-inline-end:20px;background:none;color:#fff;border:0;padding:10px;font:inherit;font-size:13px;cursor:pointer}
+.reveal{position:absolute;z-index:3;bottom:max(48px,calc(env(safe-area-inset-bottom) + 28px));left:50%;transform:translateX(-50%);border:1px solid #faf5e770;border-radius:999px;padding:12px 26px;background:#1718199e;color:#fff;font:inherit;white-space:nowrap;cursor:pointer}
+.person{position:absolute;left:calc(var(--x)*1px);top:calc(var(--y)*1px);width:max-content;max-width:140px;text-align:center;display:grid;justify-items:center;gap:7px;color:#fff;text-decoration:none;transform:translate(-50%,-50%) scale(.45);opacity:0;visibility:hidden;transition:opacity .4s, transform .62s cubic-bezier(.18,.8,.26,1.04),visibility 0s .62s;pointer-events:none}
+.person img{width:clamp(82px,17vw,116px);height:clamp(82px,17vw,116px);aspect-ratio:1;border-radius:50%;border:1px solid #ecd19d;box-shadow:0 4px 26px #0009;object-fit:cover;background:#232427}
+.person strong{font-size:clamp(14px,2vw,17px);font-weight:800;text-shadow:0 1px 4px #000,0 2px 12px #000,0 2px 16px #000;white-space:nowrap}
+main[data-open=true] .person{transform:translate(calc(-50% + var(--end-x)),calc(-50% + var(--end-y))) scale(1);opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+main[data-open=true] .person.second{transition-delay:.12s}
 
-  .wrap{max-width:920px;margin:0 auto;padding:6px 14px 30px}
-  .stage{position:relative;margin-top:10px}
-  #carCanvas{display:block;width:100%;height:auto;aspect-ratio:4/3.05;opacity:0;transition:opacity .7s ease;
-    -webkit-mask-image:radial-gradient(130% 106% at 50% 46%,#000 54%,rgba(0,0,0,.5) 76%,transparent 100%);
-    mask-image:radial-gradient(130% 106% at 50% 46%,#000 54%,rgba(0,0,0,.5) 76%,transparent 100%)}
-  .stage--ready #carCanvas{opacity:1}
-  .err{color:#ff8a8a;font-size:12px;text-align:center;min-height:14px;margin:4px 0 0}
+@media(prefers-reduced-motion:reduce){.person,.cabin,.photo{transition:none!important}}
 
-  /* ---- people ---- */
-  .av{position:absolute;top:46%;display:flex;flex-direction:column;align-items:center;gap:6px;
-      text-decoration:none;opacity:0;pointer-events:none;
-      transition:opacity .5s ease, transform .62s cubic-bezier(.18,.9,.24,1.06);
-      will-change:transform,opacity;z-index:5}
-  .av--l{left:4px;transform:translate(22px,0) scale(.46)}
-  .av--r{right:4px;transform:translate(-22px,0) scale(.46)}
-  .stage--open .av--l{opacity:1;pointer-events:auto;transform:translate(0,0) scale(1);transition-delay:.10s}
-  .stage--open .av--r{opacity:1;pointer-events:auto;transform:translate(0,0) scale(1);transition-delay:.24s}
-  .av__ring{position:relative;display:block;width:78px;height:78px;border-radius:50%;
-    background:linear-gradient(160deg,var(--gold2),var(--gold) 42%,#8a6d2c 100%);
-    padding:2.5px;box-shadow:0 10px 26px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06)}
-  .av__ring img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover;background:#15181d}
-  .av__ring::after{content:"";position:absolute;inset:2.5px;border-radius:50%;
-    box-shadow:inset 0 0 0 1px rgba(0,0,0,.35), inset 0 -14px 24px rgba(0,0,0,.35)}
-  .av__name{font-size:11px;letter-spacing:-.1px;font-weight:800;color:#f3f6fa;text-align:center;line-height:1.2;white-space:nowrap;
-    text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9)}
-  .av:active .av__ring{transform:scale(.95)}
-  .av__wa{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#7ff0a8;
-    opacity:.95;text-shadow:0 2px 8px rgba(0,0,0,.9)}
 
-  .doorwrap{display:flex;justify-content:center;margin-top:14px}
-  .door{font:inherit;font-size:15px;font-weight:800;color:#e9edf2;background:rgba(12,15,19,.94);
-    border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:12px 28px;cursor:pointer;
-    backdrop-filter:blur(8px);transition:background .25s ease,color .25s ease,transform .12s ease;white-space:nowrap}
-  .door.on{background:rgba(255,255,255,.95);color:#0b0c0e;border-color:transparent}
-  .door:active{transform:scale(.97)}
-
-  h1{margin:22px 0 6px;font-size:26px;line-height:1.25;font-weight:900;text-align:center;letter-spacing:-.2px}
-  .sub{margin:0;text-align:center;color:var(--mut);font-size:13.5px;font-weight:600}
-  .rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 0}
-  .rule span{height:1px;width:44px;background:linear-gradient(90deg,transparent,rgba(201,164,76,.65))}
-  .rule span:last-child{background:linear-gradient(90deg,rgba(201,164,76,.65),transparent)}
-  .rule b{font-size:11.5px;font-weight:700;color:#b9c2cd;letter-spacing:.4px}
-
-  .ftr{margin:26px auto 0;max-width:920px;padding:0 16px 26px;text-align:center}
-  .ftr__credit{font-size:10.5px;line-height:1.6;color:rgba(255,255,255,.38);margin:0;direction:ltr}
-
-  @media (min-width:700px){
-    .hdr{padding:26px 24px 6px}
-    .hdr__logo{width:224px}
-    .lang{top:26px;inset-inline-end:24px;font-size:14px}
-    .wrap{padding:10px 24px 40px}
-    #carCanvas{aspect-ratio:16/8.8}
-    .av{top:43%;gap:8px}
-    .av--l{left:2px}
-    .av--r{right:2px}
-    .av__ring{width:118px;height:118px;padding:3px}
-    .av__name{font-size:14.5px}
-    .av__wa{font-size:12px}
-    .door{font-size:16px;padding:13px 34px}
-    h1{font-size:36px;margin-top:30px}
-    .sub{font-size:15px}
-  }
+.photo{background:radial-gradient(ellipse 55% 28% at 52% 33%,#6c462e72,transparent 98%),radial-gradient(ellipse 68% 27% at 40% 58%,#8060406c,transparent 98%),linear-gradient(167deg,#17120f 0%,#2e2016 35%,#191410 68%,#100e0e 100%)}
+.photo::after{inset:0;background:linear-gradient(180deg,#08070855 0%,transparent 22%,transparent 69%,#100d0b44 100%);z-index:2}
+.marble{position:absolute;inset:0;opacity:.17;background:radial-gradient(ellipse 80% 57% at 50% 49%,transparent 54%,#0a0908c4),url(2-marble-texture.png) center/380px 460px repeat}
+.photo .showroom-photo{position:absolute;top:43%;left:50%;width:min(100%,1100px);height:auto;transform:translate(-50%,-50%);display:block;mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 91%,transparent 100%);z-index:1}
+.brand{top:max(36px,env(safe-area-inset-top))}
+main[data-open=false] .reveal{border-color:#d9b789a3;background:#171311b8}
 </style>
 </head>
 <body>
-
-<header class="hdr">
-  <img class="hdr__logo" src="../assets/img/logo.png" alt="المتولي موتورز" width="2770" height="892">
-  <button class="lang" id="langBtn" type="button" aria-label="Switch language">EN</button>
-</header>
-
-<main class="wrap">
-  <div class="stage" id="stage">
-    <canvas id="carCanvas" width="900" height="620"></canvas>
-
-    <a class="av av--l" href="https://wa.me/201224688008" target="_blank" rel="noopener" aria-label="م. محمد المتولي — واتساب المعرض">
-      <span class="av__ring"><img src="./m1.png" alt="م. محمد المتولي"></span>
-      <span class="av__name" data-i18n="p1">م. محمد المتولي</span>
-    </a>
-
-    <a class="av av--r" href="https://wa.me/201224688008" target="_blank" rel="noopener" aria-label="م. أسامة — واتساب المعرض">
-      <span class="av__ring"><img src="./m2.png" alt="م. أسامة"></span>
-      <span class="av__name" data-i18n="p2">م. أسامة</span>
-    </a>
+<main data-open="false" id="stage">
+  <div class="cabin" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"></div>
+  <img class="brand" src="../assets/img/logo.png" alt="المتولي موتورز" width="2770" height="892">
+  <button class="lang" type="button" id="lang" aria-label="English">EN</button>
+  <div class="frame" id="frame">
+    <div class="photo"><div class="marble" aria-hidden="true"></div><img class="showroom-photo" src="1-showroom-approved.jpg" alt="هيونداي توكسون على منصة عرض" width="1280" height="720"></div>
+    <a class="person first" href="https://wa.me/201224688008" target="_blank" rel="noopener" aria-label="م. محمد المتولي، واتساب المعرض" tabindex="-1"><img src="m1.png" alt="" width="512" height="512"><strong>م. محمد المتولي</strong></a>
+    <a class="person second" href="https://wa.me/201224688008" target="_blank" rel="noopener" aria-label="م. أسامة، واتساب المعرض" tabindex="-1"><img src="m2.png" alt="" width="512" height="512"><strong>م. أسامة</strong></a>
   </div>
-
-  <div class="doorwrap">
-    <button class="door" id="doorBtn" type="button">افتح البابين</button>
-  </div>
-  <p class="err" id="err"></p>
-
-  <h1 data-i18n="h1">أهل المعرض</h1>
-  <p class="sub" data-i18n="sub">لمسة على أي صورة تفتح واتساب المعرض</p>
-
-  <div class="rule"><span></span><b data-i18n="tag">جودة | ثقة | شفافية</b><span></span></div>
+  <button class="reveal" id="reveal" type="button" aria-controls="frame" aria-expanded="false">قابل أهل المعرض</button>
 </main>
-
-<footer class="ftr">
-  <p class="ftr__credit">3D model: "Executive Sedan" by vinish.dev (vinish.dev/free-3d-models) — CC BY 4.0</p>
-</footer>
-
-<script type="importmap">{"imports":{"three":"../car3d/three.module.js"}}</script>
-<script type="module" src="./doors-viewer.js"></script>
 <script>
-(function(){
-  var T = {
-    ar:{h1:'أهل المعرض', sub:'لمسة على أي صورة تفتح واتساب المعرض', tag:'جودة | ثقة | شفافية',
-        p1:'م. محمد المتولي', p2:'م. أسامة', wa:'واتساب المعرض', btn:'EN'},
-    en:{h1:'Meet the showroom', sub:'Tap a photo to open the showroom on WhatsApp', tag:'Quality | Trust | Transparency',
-        p1:'Eng. Mohamed Elmetwaly', p2:'Eng. Osama', wa:'Showroom WhatsApp', btn:'عربي'}
-  };
-  var html = document.documentElement, btn = document.getElementById('langBtn'), lang = 'ar';
-  function apply(){
-    var t = T[lang];
-    document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var k = el.getAttribute('data-i18n'); if (t[k]) el.textContent = t[k];
-    });
-    btn.textContent = t.btn;
-    html.lang = lang; html.dir = (lang === 'ar') ? 'rtl' : 'ltr';
-    html.classList.toggle('is-en', lang === 'en');
-  }
-  btn.addEventListener('click', function(){ lang = (lang === 'ar') ? 'en' : 'ar'; apply(); });
-  apply();
-
-  // the door button is owned by the 3D viewer; mirror its state for the language of the label
-  var door = document.getElementById('doorBtn');
-  if (door) door.addEventListener('click', function(){
-    var open = door.classList.contains('on');
-    door.textContent = (lang === 'en') ? (open ? 'Close both doors' : 'Open both doors')
-                                       : (open ? 'اقفل البابين' : 'افتح البابين');
+const stage=document.querySelector('#stage'), frame=document.querySelector('#frame'), reveal=document.querySelector('#reveal'), lang=document.querySelector('#lang'), people=[...document.querySelectorAll('.person')];
+let open=false, english=false;
+function fit(){
+  const w=frame.clientWidth,h=frame.clientHeight;
+  
+  const cs=Math.max(w/720,h/1280), cx=(w-720*cs)/2, cy=(h-1280*cs)/2;
+  const start=[[w*.42,h*.46],[w*.65,h*.48]], finish=[[217,806],[512,786]];
+  people.forEach((a,i)=>{
+    const sx=start[i][0], sy=start[i][1];
+    const ex=Math.min(w-72,Math.max(72,cx+finish[i][0]*cs));
+    const ey=Math.min(h-150,Math.max(h*.40,cy+finish[i][1]*cs));
+    a.style.setProperty('--x',sx); a.style.setProperty('--y',sy);
+    a.style.setProperty('--end-x',`${ex-sx}px`);a.style.setProperty('--end-y',`${ey-sy}px`);
   });
-  document.addEventListener('doors', function(e){
-    if (!e.detail.open) return;
-    // small haptic-ish nudge on mobile where supported
-    if (navigator.vibrate) navigator.vibrate(12);
-  });
-})();
+}
+function render(){
+  document.documentElement.lang=english?'en':'ar';document.documentElement.dir=english?'ltr':'rtl';
+  stage.dataset.open=String(open);reveal.setAttribute('aria-expanded',String(open));
+  reveal.textContent=english?(open?'Close':'Meet the team'):(open?'إخفاء':'قابل أهل المعرض');
+  lang.textContent=english?'عربي':'EN';lang.setAttribute('aria-label',english?'العربية':'English');
+  const names=english?['Eng. Mohamed Elmetwaly','Eng. Osama']:['م. محمد المتولي','م. أسامة'];
+  people.forEach((a,i)=>{a.querySelector('strong').textContent=names[i];a.setAttribute('aria-label',names[i]+(english?', showroom WhatsApp':'، واتساب المعرض'));a.tabIndex=open?0:-1});
+}
+reveal.addEventListener('click',()=>{open=!open;render()});lang.addEventListener('click',()=>{english=!english;render()});
+new ResizeObserver(fit).observe(frame);fit();render();
 </script>
 </body>
 </html>
