@@ -15,10 +15,9 @@ window.MM_CONFIG = {
   whatsapp: "201224688008",
 
   socials: {
-    facebook:  "",          // TODO: صفحة المعرض على فيسبوك
-    instagram: "",          // TODO
-    tiktok:    "",          // TODO
-    youtube:   ""           // TODO
+    facebook:  "https://www.facebook.com/ELMetwaly00",
+    tiktok:    "",                                       // مستني تأكيد محمد إن الحساب شغال
+    website:   "https://almetwally-motors.github.io/app/" // الموقع القديم للمعرض
   },
 
   location: {
