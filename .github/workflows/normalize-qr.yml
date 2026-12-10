@@ -1,0 +1,27 @@
+name: normalize-qr
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename numbered files in qr
+        run: |
+          cd qr
+          for f in *; do
+            case "$f" in
+              [0-9]*-*) mv -f "$f" "${f#*-}" ;;
+            esac
+          done
+          ls -1
+      - name: Commit result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/normalize-qr.yml
+          git add -A
+          git commit -m "Normalize qr filenames"
+          git push
