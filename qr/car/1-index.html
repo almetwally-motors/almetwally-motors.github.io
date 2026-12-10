@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>المتولي موتورز — معاينة العربية ٣٦٠</title>
+<style>
+  html,body{margin:0;height:100%;background:#07080a;overflow:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  canvas{display:block;touch-action:none}
+  #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:#07080a;color:#c9d1d9;font-size:14px;letter-spacing:.08em;z-index:20;transition:opacity .5s}
+  #load.off{opacity:0;pointer-events:none}
+  #bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));
+    display:flex;gap:10px;z-index:10}
+  button{font:inherit;font-size:15px;padding:13px 26px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.18);background:rgba(20,22,26,.72);color:#eef2f6;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:.25s;letter-spacing:.02em}
+  button:active{transform:scale(.97)}
+  button.on{background:rgba(230,0,0,.85);border-color:rgba(230,0,0,.9)}
+  #credit{position:fixed;bottom:calc(6px + env(safe-area-inset-bottom));left:8px;z-index:9;
+    font-size:10px;color:rgba(255,255,255,.32);line-height:1.35;direction:ltr;text-align:left;max-width:60vw}
+  #hint{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+    color:rgba(255,255,255,.45);font-size:12.5px;letter-spacing:.06em;z-index:9;transition:opacity .8s;white-space:nowrap}
+  #err{position:fixed;top:8px;right:8px;color:#f66;font:11px monospace;z-index:30;direction:ltr}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="load">جارٍ التحميل…</div>
+<div id="hint">اسحب لتدوير العربية</div>
+<div id="bar"><button id="doorBtn">افتح الباب</button></div>
+<div id="credit">3D model: "Executive Sedan" by vinish.dev (vinish.dev/free-3d-models) — CC BY 4.0</div>
+<div id="err"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+
+const q = new URLSearchParams(location.search);
+const el = document.getElementById('err');
+window.addEventListener('error', e => el.textContent = e.message);
+
+const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+{
+  const c=document.createElement('canvas'); c.width=8; c.height=512;
+  const g=c.getContext('2d'); const gr=g.createLinearGradient(0,0,0,512);
+  gr.addColorStop(0,'#2b3037'); gr.addColorStop(0.45,'#181c21'); gr.addColorStop(0.62,'#0e1114'); gr.addColorStop(1,'#08090b');
+  g.fillStyle=gr; g.fillRect(0,0,8,512);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
+  scene.background=t;
+}
+const camera = new THREE.PerspectiveCamera(32, innerWidth/innerHeight, 0.1, 200);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+pmrem.compileEquirectangularShader();
+new RGBELoader().load('./studio.hdr', tex=>{
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  scene.environment = pmrem.fromEquirectangular(tex).texture;
+  scene.environmentIntensity = 1.0;
+  tex.dispose();
+});
+
+const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(3.5,9.5,4.5); scene.add(key);
+const fill = new THREE.DirectionalLight(0xdae4f2, 1.1); fill.position.set(-7,5,5); scene.add(fill);
+const rim  = new THREE.DirectionalLight(0xeaf1fb, 1.2); rim.position.set(-6,5,-8); scene.add(rim);
+
+{
+  const c=document.createElement('canvas'); c.width=c.height=1024; const g=c.getContext('2d');
+  const rg=g.createRadialGradient(512,512,20,512,512,512);
+  rg.addColorStop(0,'#191d22'); rg.addColorStop(0.45,'#12151a'); rg.addColorStop(0.8,'#0d1013'); rg.addColorStop(1,'#08090b');
+  g.fillStyle=rg; g.fillRect(0,0,1024,1024);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),
+    new THREE.MeshStandardMaterial({map:t,color:0x848a92,roughness:0.62,metalness:0.05}));
+  floor.rotation.x=-Math.PI/2; scene.add(floor);
+}
+scene.fog = new THREE.Fog(0x0c0e11, 12, 34);
+
+/* ---------- state ---------- */
+const PAINT = new THREE.Color('#0a0b0e');
+let doorNode=null, doorTarget=0, doorAngle=0;
+let az = Number(q.get('az') ?? 0.72), elev = Number(q.get('el') ?? 0.17);
+let dist = 9.5, target = new THREE.Vector3(0,0.72,0);
+let lastInteract = performance.now();
+
+function place(){
+  const ce = Math.cos(elev), se = Math.sin(elev);
+  camera.position.set(
+    target.x + dist*ce*Math.sin(az),
+    target.y + dist*se,
+    target.z + dist*ce*Math.cos(az));
+  camera.lookAt(target);
+}
+place();
+
+/* ---------- load ---------- */
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+loader.load('./exec.glb', gltf=>{
+  const root = gltf.scene;
+  root.traverse(o=>{
+    if(!o.isMesh) return;
+    o.castShadow=true; o.receiveShadow=true;
+    const ms = Array.isArray(o.material)?o.material:[o.material];
+    for(const m of ms){
+      if(!m) continue;
+      const n=(m.name||'').toLowerCase();
+      if(n.indexOf('paint')===0 || n.indexOf('body')>-1){
+        m.map=null; m.color=PAINT; m.metalness=0.5; m.roughness=0.30;
+        m.envMapIntensity=1.15;
+        if('clearcoat' in m){ m.clearcoat=1.0; m.clearcoatRoughness=0.05; }
+        m.needsUpdate=true;
+      }
+      if(n==='glass'){ m.color=new THREE.Color(0x1b2026); m.opacity=0.72; m.transparent=true; m.roughness=0.06; m.metalness=0.2; m.envMapIntensity=1.4; m.needsUpdate=true; }
+      if(n==='tyre'||n==='tire'){ m.color=new THREE.Color(0x131415); m.roughness=0.92; m.needsUpdate=true; }
+      if(n==='rim'){ m.color=new THREE.Color(0xd3d8dd); m.metalness=1; m.roughness=0.22; m.needsUpdate=true; }
+      if(n.indexOf('plate')===0){ m.map=null; m.color=new THREE.Color(0x1c1f23); m.metalness=0.3; m.roughness=0.6; m.needsUpdate=true; }
+    }
+  });
+  scene.add(root);
+  const box=new THREE.Box3().setFromObject(root);
+  root.position.y -= box.min.y;
+  const size=new THREE.Vector3(); box.getSize(size);
+  const len=Math.max(size.x,size.z), wid=Math.min(size.x,size.z);
+  const cx=(box.min.x+box.max.x)/2, cz=(box.min.z+box.max.z)/2;
+
+  /* soft contact shadow: smooth concentric ellipses (no scalloping) */
+  const g0=new THREE.CircleGeometry(0.5,64); g0.rotateX(-Math.PI/2);
+  const layers=[[1.04,1.00,0.09],[0.88,0.84,0.11],[0.72,0.68,0.13],[0.52,0.48,0.13]];
+  for(const L of layers){
+    const m=new THREE.Mesh(g0,new THREE.MeshBasicMaterial({color:0x000000,transparent:true,depthWrite:false,opacity:L[2]}));
+    m.scale.set(wid*L[0],1,len*L[1]);
+    m.position.set(cx,0.006,cz);
+    m.renderOrder=2; scene.add(m);
+  }
+
+  doorNode = root.getObjectByName('Door_FR');
+  target.set(cx, size.y*0.48, cz);
+  const sphere=box.getBoundingSphere(new THREE.Sphere());
+  const vFov=THREE.MathUtils.degToRad(camera.fov);
+  const hFov=2*Math.atan(Math.tan(vFov/2)*camera.aspect);
+  dist = Math.max(sphere.radius/Math.sin(vFov/2), sphere.radius/Math.sin(hFov/2)) * 0.78;
+  place();
+
+  document.getElementById('load').classList.add('off');
+  document.body.dataset.ready='1';
+  setTimeout(()=>{ const h=document.getElementById('hint'); if(h) h.style.opacity='0'; }, 3500);
+}, xhr=>{
+  if(xhr.total){ document.getElementById('load').textContent='جارٍ التحميل… '+Math.round(xhr.loaded/xhr.total*100)+'%'; }
+}, e=>{ el.textContent = 'GLB: '+(e && e.message ? e.message : e); });
+
+/* ---------- interaction ---------- */
+let drag=false, lx=0, ly=0;
+const cv = renderer.domElement;
+cv.addEventListener('pointerdown', e=>{ drag=true; lx=e.clientX; ly=e.clientY; lastInteract=performance.now(); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e=>{
+  if(!drag) return;
+  az -= (e.clientX-lx)*0.0075;
+  elev = Math.min(0.85, Math.max(-0.02, elev + (e.clientY-ly)*0.0045));
+  lx=e.clientX; ly=e.clientY; lastInteract=performance.now(); place();
+});
+const stop = ()=>{ drag=false; lastInteract=performance.now(); };
+cv.addEventListener('pointerup', stop);
+cv.addEventListener('pointercancel', stop);
+
+const btn=document.getElementById('doorBtn');
+btn.addEventListener('click', ()=>{
+  doorTarget = doorTarget>0.05 ? 0 : 1;
+  btn.classList.toggle('on', doorTarget>0.05);
+  btn.textContent = doorTarget>0.05 ? 'اقفل الباب' : 'افتح الباب';
+  lastInteract=performance.now();
+});
+
+addEventListener('resize', ()=>{
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+/* ---------- loop ---------- */
+const MAXA = THREE.MathUtils.degToRad(66);
+function tick(){
+  requestAnimationFrame(tick);
+  if(!drag && performance.now()-lastInteract > 4000){ az += 0.0018; place(); }
+  const goal = doorTarget*MAXA;
+  if(Math.abs(goal-doorAngle)>0.0005){
+    doorAngle += (goal-doorAngle)*0.12;
+    if(doorNode) doorNode.rotation.y = -doorAngle;
+  }
+  renderer.render(scene,camera);
+}
+tick();
+</script>
+</body>
+</html>
